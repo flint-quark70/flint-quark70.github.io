@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星空影院_星空影院私人影音空间_星空影院在线购票体验</title>
+<meta name="description" content="星空影院是城市里的沉浸式观影品牌，提供私人影音空间、杜比全景声厅、在线选座购票与会员权益，探索星空影院带来的电影生活方式。">
+<style>
+  :root{
+    --brand-1:#5b3fd6;
+    --brand-2:#2a1e6b;
+    --accent:#f4b73f;
+    --accent-2:#ff7a59;
+    --ink:#1d1a2e;
+    --ink-soft:#4a4663;
+    --line:#e3e0f0;
+    --bg:#f7f6ff;
+    --card:#ffffff;
+    --shadow:0 10px 30px rgba(42,30,107,.10);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--brand-1);text-decoration:none;}
+  a:hover,a:focus{text-decoration:underline;}
+  h1,h2,h3{line-height:1.35;margin:0 0 .6em;}
+  h1{font-size:clamp(1.7rem,4.2vw,2.8rem);letter-spacing:.5px;}
+  h2{font-size:clamp(1.35rem,3vw,2rem);}
+  h3{font-size:clamp(1.05rem,2vw,1.3rem);}
+  p{margin:0 0 1em;}
+  .wrap{width:min(1160px,92%);margin:0 auto;}
+  .skip{position:absolute;left:-9999px;}
+  .skip:focus{left:12px;top:12px;background:#fff;padding:8px 14px;border-radius:8px;z-index:99;}
+
+  /* header */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(42,30,107,.95);
+    backdrop-filter:blur(8px);
+    color:#fff;
+    box-shadow:0 4px 18px rgba(20,14,50,.25);
+  }
+  .nav-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;}
+  .logo{
+    font-weight:800;font-size:1.15rem;color:#fff;letter-spacing:1px;
+    display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+  }
+  .logo:hover{text-decoration:none;}
+  .logo .star{
+    width:22px;height:22px;flex:0 0 22px;
+    background:radial-gradient(circle at 50% 50%,var(--accent) 0 40%,transparent 42%),
+               conic-gradient(from 0deg,var(--accent) 0 12%,transparent 12% 25%,var(--accent) 25% 37%,transparent 37% 50%,var(--accent) 50% 62%,transparent 62% 75%,var(--accent) 75% 87%,transparent 87% 100%);
+    border-radius:50%;
+  }
+  nav.main{margin-left:auto;}
+  nav.main ul{display:flex;gap:.25rem;list-style:none;margin:0;padding:0;}
+  nav.main a{
+    color:#e9e6ff;padding:.45rem .7rem;border-radius:10px;font-size:.94rem;display:block;
+  }
+  nav.main a:hover,nav.main a:focus{background:rgba(255,255,255,.14);color:#fff;text-decoration:none;}
+  .nav-cta{
+    background:var(--accent);color:#3a2a00;font-weight:700;padding:.5rem 1rem;border-radius:999px;font-size:.9rem;
+  }
+  .nav-cta:hover{background:#ffc95c;text-decoration:none;color:#3a2a00;}
+  .burger{
+    display:none;margin-left:auto;background:transparent;border:1px solid rgba(255,255,255,.4);
+    color:#fff;border-radius:10px;padding:.35rem .6rem;font-size:1.1rem;cursor:pointer;
+  }
+  @media (max-width:860px){
+    .burger{display:block;}
+    nav.main{
+      display:none;width:100%;order:3;margin-left:0;
+      border-top:1px solid rgba(255,255,255,.18);padding-top:.5rem;
+    }
+    nav.main.open{display:block;}
+    nav.main ul{flex-direction:column;gap:.15rem;}
+    nav.main a{padding:.6rem .7rem;}
+    .nav-cta{display:none;}
+    .nav-inner{flex-wrap:wrap;}
+  }
+
+  /* hero */
+  .hero{
+    position:relative;color:#fff;overflow:hidden;
+    background:
+      radial-gradient(circle at 12% 18%,rgba(244,183,63,.28),transparent 45%),
+      radial-gradient(circle at 85% 30%,rgba(91,63,214,.65),transparent 55%),
+      linear-gradient(135deg,#1b1440 0%,#2a1e6b 55%,#3a2a8a 100%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(255,255,255,.22) 1px,transparent 1px),
+                     radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);
+    background-size:120px 120px,64px 64px;
+    background-position:0 0,30px 30px;
+    opacity:.6;
+  }
+  .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;padding:3.4rem 0 3.6rem;}
+  .hero .tag{
+    display:inline-block;background:rgba(244,183,63,.16);border:1px solid rgba(244,183,63,.55);
+    color:var(--accent);font-size:.82rem;padding:.25rem .8rem;border-radius:999px;letter-spacing:1px;margin-bottom:1rem;
+  }
+  .hero p.lead{color:#ded9ff;font-size:1.02rem;max-width:38em;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem;}
+  .btn{
+    display:inline-block;padding:.72rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;
+    border:1px solid transparent;cursor:pointer;transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+  }
+  .btn:hover{transform:translateY(-2px);text-decoration:none;}
+  .btn-primary{background:var(--accent);color:#3a2a00;box-shadow:0 8px 22px rgba(244,183,63,.35);}
+  .btn-primary:hover{background:#ffca5e;color:#3a2a00;}
+  .btn-ghost{border-color:rgba(255,255,255,.55);color:#fff;}
+  .btn-ghost:hover{background:rgba(255,255,255,.12);color:#fff;}
+  .hero-poster{
+    border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);
+    border:1px solid rgba(255,255,255,.18);
+  }
+  .hero-poster img{aspect-ratio:4/3;object-fit:cover;width:100%;}
+  .hero-stats{display:flex;gap:1.6rem;margin-top:2rem;flex-wrap:wrap;}
+  .hero-stats div strong{display:block;font-size:1.5rem;color:var(--accent);}
+  .hero-stats div span{font-size:.84rem;color:#c9c3ef;}
+  @media (max-width:860px){
+    .hero-inner{grid-template-columns:1fr;padding:2.4rem 0 2.8rem;gap:1.8rem;}
+    .hero-poster img{aspect-ratio:16/9;}
+  }
+
+  /* sections */
+  section{padding:3.4rem 0;}
+  .sec-head{max-width:760px;margin-bottom:2rem;}
+  .sec-head .kicker{color:var(--brand-1);font-weight:700;font-size:.82rem;letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:.4rem;}
+  .sec-head p{color:var(--ink-soft);}
+  .alt-bg{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+  .grid{display:grid;gap:1.3rem;}
+  .g3{grid-template-columns:repeat(3,1fr);}
+  .g2{grid-template-columns:repeat(2,1fr);}
+  .g4{grid-template-columns:repeat(4,1fr);}
+  @media (max-width:980px){.g3{grid-template-columns:repeat(2,1fr);}.g4{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:620px){.g3,.g2,.g4{grid-template-columns:1fr;}}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.3rem;box-shadow:var(--shadow);
+    transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(42,30,107,.16);border-color:#cdc5f2;}
+  .card h3{margin-bottom:.4rem;}
+  .card p{color:var(--ink-soft);font-size:.95rem;margin-bottom:.4rem;}
+  .card .meta{font-size:.8rem;color:#8a84a8;letter-spacing:.5px;}
+  .card-thumb{border-radius:12px;overflow:hidden;margin-bottom:.9rem;}
+  .card-thumb img{aspect-ratio:16/10;object-fit:cover;transition:transform .35s ease;}
+  .card:hover .card-thumb img{transform:scale(1.05);}
+
+  /* hall list */
+  .hall{
+    display:flex;align-items:flex-start;gap:1rem;padding:1rem 0;border-bottom:1px dashed var(--line);
+  }
+  .hall:last-child{border-bottom:0;}
+  .hall .badge{
+    flex:0 0 auto;background:linear-gradient(135deg,var(--brand-1),var(--brand-2));color:#fff;
+    font-size:.78rem;padding:.3rem .7rem;border-radius:999px;letter-spacing:.5px;white-space:nowrap;
+  }
+  .hall h3{margin:0 0 .2rem;}
+  .hall p{margin:0;font-size:.92rem;color:var(--ink-soft);}
+
+  /* filter tabs */
+  .tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem;}
+  .tab{
+    border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+    padding:.4rem 1rem;border-radius:999px;cursor:pointer;font-size:.88rem;
+    transition:all .18s ease;
+  }
+  .tab:hover{border-color:#b7a9ef;color:var(--brand-1);}
+  .tab.active{background:var(--brand-1);color:#fff;border-color:var(--brand-1);}
+  .tab:focus{outline:2px solid var(--accent);outline-offset:2px;}
+
+  .search-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.4rem;}
+  .search-row input{
+    flex:1 1 240px;padding:.65rem 1rem;border:1px solid var(--line);border-radius:999px;
+    font-size:.95rem;background:#fff;color:var(--ink);
+  }
+  .search-row input:focus{outline:2px solid var(--brand-1);outline-offset:1px;border-color:transparent;}
+  .empty-tip{color:var(--ink-soft);font-size:.92rem;display:none;padding:.6rem 0;}
+  .empty-tip.show{display:block;}
+
+  /* FAQ */
+  .faq-item{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:.7rem;overflow:hidden;}
+  .faq-q{
+    width:100%;text-align:left;background:transparent;border:0;padding:1rem 1.2rem;
+    font-size:1rem;font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  }
+  .faq-q:focus{outline:2px solid var(--brand-1);outline-offset:-2px;}
+  .faq-q .sign{color:var(--brand-1);font-weight:800;transition:transform .2s ease;flex:0 0 auto;}
+  .faq-item.open .faq-q .sign{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem;}
+  .faq-a p{padding:.4rem 0 1rem;margin:0;color:var(--ink-soft);font-size:.94rem;}
+  .faq-item.open .faq-a{max-height:320px;}
+
+  /* comment */
+  .comment-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow);}
+  .comment-box textarea{
+    width:100%;min-height:88px;padding:.7rem .9rem;border:1px solid var(--line);border-radius:12px;
+    font-family:inherit;font-size:.95rem;resize:vertical;margin-bottom:.7rem;color:var(--ink);
+  }
+  .comment-box textarea:focus{outline:2px solid var(--brand-1);outline-offset:1px;border-color:transparent;}
+  .comment-list{list-style:none;padding:0;margin:1.2rem 0 0;}
+  .comment-list li{padding:.8rem 0;border-top:1px dashed var(--line);font-size:.93rem;color:var(--ink-soft);}
+  .comment-list li strong{color:var(--ink);}
+
+  /* interactions */
+  .actions-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem;}
+  .pill-btn{
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;
+    font-size:.88rem;color:var(--ink-soft);cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;
+    transition:all .18s ease;
+  }
+  .pill-btn:hover{border-color:var(--brand-1);color:var(--brand-1);}
+  .pill-btn:focus{outline:2px solid var(--brand-1);outline-offset:2px;}
+  .pill-btn.on{background:var(--brand-1);color:#fff;border-color:var(--brand-1);}
+  .pill-btn.liked{background:#fff0f3;color:#c92a4c;border-color:#f7bccd;}
+  .pill-btn.saved{background:#fff8e6;color:#a26a00;border-color:#f3d998;}
+
+  /* CTA band */
+  .cta-band{
+    background:linear-gradient(120deg,#2a1e6b,#5b3fd6 70%,#7b5ff0);
+    color:#fff;border-radius:24px;padding:2.4rem 2rem;display:flex;flex-wrap:wrap;gap:1.4rem;
+    align-items:center;justify-content:space-between;box-shadow:0 20px 50px rgba(42,30,107,.3);
+  }
+  .cta-band h2{margin:0 0 .3rem;}
+  .cta-band p{margin:0;color:#ded9ff;font-size:.95rem;}
+
+  footer.site{background:#171230;color:#b9b3d6;padding:3rem 0 1.6rem;margin-top:2rem;}
+  footer .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;}
+  footer h3{color:#fff;font-size:.95rem;letter-spacing:1px;}
+  footer a{color:#b9b3d6;font-size:.9rem;}
+  footer a:hover{color:var(--accent);}
+  footer ul{list-style:none;padding:0;margin:0;}
+  footer li{margin-bottom:.4rem;}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.2rem;font-size:.82rem;text-align:center;color:#8d87ab;}
+  @media (max-width:860px){footer .fgrid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:520px){footer .fgrid{grid-template-columns:1fr;}}
+
+  /* back to top + toast */
+  #toTop{
+    position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;
+    background:var(--brand-1);color:#fff;border:0;font-size:1.1rem;cursor:pointer;
+    box-shadow:0 10px 24px rgba(42,30,107,.4);opacity:0;pointer-events:none;transition:opacity .25s ease;
+    z-index:60;
+  }
+  #toTop.show{opacity:1;pointer-events:auto;}
+  #toTop:focus{outline:2px solid var(--accent);outline-offset:3px;}
+  #toast{
+    position:fixed;left:50%;bottom:80px;transform:translate(-50%,20px);
+    background:rgba(23,18,48,.95);color:#fff;padding:.65rem 1.3rem;border-radius:999px;
+    font-size:.9rem;opacity:0;pointer-events:none;transition:all .3s ease;z-index:70;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0);}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top"><span class="star" aria-hidden="true"></span>星空影院</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">品牌故事</a></li>
+        <li><a href="#halls">影厅矩阵</a></li>
+        <li><a href="#schedule">今日片单</a></li>
+        <li><a href="#experience">观影体验</a></li>
+        <li><a href="#membership">会员权益</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a class="nav-cta" href="#booking">立即选座</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="tag">STELLAR CINEMA · 城市沉浸式观影</span>
+        <h1 id="heroTitle">星空影院，让每一场电影都值得抬头仰望</h1>
+        <p class="lead">星空影院把巨幕、杜比全景声与私人影音空间装进城市中心，从选座购票到入场观影，用一整套贴心服务，把普通的夜晚变成一场关于光影的仪式。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#booking">在线选座购票</a>
+          <a class="btn btn-ghost" href="#halls">查看影厅配置</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>12</strong><span>座城市门店</span></div>
+          <div><strong>46</strong><span>间标准影厅</span></div>
+          <div><strong>1.2 万+</strong><span>年度放映场次</span></div>
+          <div><strong>98.6%</strong><span>观众满意度</span></div>
+        </div>
+      </div>
+      <figure class="hero-poster">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80" alt="星空影院影厅内景，弧形巨幕与暖色星空顶灯交相辉映" width="900" height="675" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 品牌故事 -->
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Brand Story</span>
+        <h2 id="aboutTitle">一座城市里的星空影院，从一块银幕开始</h2>
+        <p>星空影院创立于城市老影院改造计划，坚持"小厅精品化、大厅沉浸化"的路线。我们相信，看电影不只是看故事，更是一段被声音、光线与座位包裹的完整时间。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="card-thumb"><img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=700&q=80" alt="星空影院放映机房内的专业放映设备与胶片质感光线" loading="lazy" width="700" height="437"></div>
+          <h3>放映标准</h3>
+          <p>星空影院全厅采用 4K 激光放映机，配合统一校色流程，保证每块银幕的色彩与亮度稳定在同一水平线上。</p>
+          <span class="meta">激光光源 · 亮度校准</span>
+        </article>
+        <article class="card">
+          <div class="card-thumb"><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=80" alt="星空影院观众席视角，沉浸在电影画面中的观众" loading="lazy" width="700" height="437"></div>
+          <h3>声音设计</h3>
+          <p>杜比全景声厅内布置 64 只环绕音箱，声音从头顶与四周流动，让星空影院里的每一次爆炸与呼吸都更靠近。</p>
+          <span class="meta">64 声道 · 全景声</span>
+        </article>
+        <article class="card">
+          <div class="card-thumb"><img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?auto=format&fit=crop&w=700&q=80" alt="星空影院休息区，暖光沙发与电影海报墙" loading="lazy" width="700" height="437"></div>
+          <h3>空间氛围</h3>
+          <p>从走廊的星轨灯带到休息区的深紫沙发，星空影院希望观众在入场前就已经开始进入电影的情绪。</p>
+          <span class="meta">星轨灯带 · 休息区</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 影厅矩阵 -->
+  <section id="halls" class="alt-bg" aria-labelledby="hallsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Screening Halls</span>
+        <h2 id="hallsTitle">星空影院的影厅矩阵：总有一间适合今晚</h2>
+        <p>不同片型需要不同的空间。星空影院把影厅分为巨幕、全景声、私人影音和亲子四类，观众可以按影片类型与同行人数自由选择。</p>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <div class="hall">
+            <span class="badge">巨幕厅</span>
+            <div>
+              <h3>星空巨幕厅</h3>
+              <p>22 米宽银幕搭配双机 4K 放映，适合科幻、动作与大场面影片。最后一排还设有情侣双人沙发座。</p>
+            </div>
+          </div>
+          <div class="hall">
+            <span class="badge">全景声</span>
+            <div>
+              <h3>杜比全景声厅</h3>
+              <p>头顶声场与侧环绕共同构建 360 度声音空间，音乐片与悬疑片在这里的表现格外出色。</p>
+            </div>
+          </div>
+          <div class="hall">
+            <span class="badge">私人影音</span>
+            <div>
+              <h3>星轨私人影音空间</h3>
+              <p>6 至 12 人的独立包厢，可点播经典片单，适合朋友聚会、纪念日与小型观影会。</p>
+            </div>
+          </div>
+          <div class="hall">
+            <span class="badge">亲子</span>
+            <div>
+              <h3>小星星亲子厅</h3>
+              <p>柔光照明与低分贝音量控制，座椅之间留出更宽的通道，方便家长带孩子进出。</p>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-thumb"><img src="https://images.unsplash.com/photo-1512070679279-8988d32161be?auto=format&fit=crop&w=900&q=80" alt="星空影院巨幕厅内部，宽阔银幕与阶梯式座椅排列整齐" loading="lazy" width="900" height="562"></div>
+          <h3>选厅小建议</h3>
+          <p>看视效大片，优先选择星空影院巨幕厅的 7 至 9 排中间区域；听音乐与台词见长的影片，杜比全景声厅的前中区更合适。</p>
+          <p>带小朋友的家庭观众，可以选择小星星亲子厅的下午场，人少、光线柔和，孩子更容易坐得住。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 今日片单 + 筛选/搜索 -->
+  <section id="schedule" aria-labelledby="scheduleTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Today's Lineup</span>
+        <h2 id="scheduleTitle">今日片单：星空影院的排片与看点</h2>
+        <p>片单每日更新，以下场次为星空影院本周主力放映内容。输入片名或选择类型，即可快速筛选今晚想看的那一场。</p>
+      </div>
+      <div class="search-row">
+        <input id="searchInput" type="search" placeholder="搜索片名、类型或影厅，如：科幻 / 巨幕厅" aria-label="搜索今日片单">
+        <div class="tabs" id="tabs" style="margin:0;">
+          <button class="tab active" data-cat="全部">全部</button>
+          <button class="tab" data-cat="科幻">科幻</button>
+          <button class="tab" data-cat="剧情">剧情</button>
+          <button class="tab" data-cat="动画">动画</button>
+          <button class="tab" data-cat="悬疑">悬疑</button>
+        </div>
+      </div>
+      <div class="grid g3" id="filmGrid">
+        <article class="card film" data-cat="科幻" data-text="星轨之外 巨幕厅 科幻">
+          <div class="card-thumb"><img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=700&q=80" alt="科幻影片《星轨之外》概念海报，深空星云与飞行器剪影" loading="lazy" width="700" height="437"></div>
+          <span class="meta">科幻 · 星空巨幕厅 · 19:30</span>
+          <h3>星轨之外</h3>
+          <p>一支深空探测队在星轨边缘发现异常信号，影片用大量长镜头铺陈宇宙的寂静，适合在巨幕厅感受尺度感。</p>
+        </article>
+        <article class="card film" data-cat="剧情" data-text="长夜放映 全景声厅 剧情">
+          <div class="card-thumb"><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=700&q=80" alt="剧情影片《长夜放映》场景，老放映厅里的一束光" loading="lazy" width="700" height="437"></div>
+          <span class="meta">剧情 · 杜比全景声厅 · 20:10</span>
+          <h3>长夜放映</h3>
+          <p>一位老放映员与最后一家影院的故事，台词密度高，星空影院的声场处理让每一次沉默都有重量。</p>
+        </article>
+        <article class="card film" data-cat="动画" data-text="小星星的旅行 亲子厅 动画">
+          <div class="card-thumb"><img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=700&q=80" alt="动画影片《小星星的旅行》画面，夜空中的星星与小镇屋顶" loading="lazy" width="700" height="437"></div>
+          <span class="meta">动画 · 小星星亲子厅 · 16:40</span>
+          <h3>小星星的旅行</h3>
+          <p>一颗不愿落下的星星环游世界的故事，画面明亮、节奏轻快，是星空影院亲子场的高口碑选择。</p>
+        </article>
+        <article class="card film" data-cat="悬疑" data-text="第七排座位 全景声厅 悬疑">
+          <div class="card-thumb"><img src="https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?auto=format&fit=crop&w=700&q=80" alt="悬疑影片《第七排座位》画面，昏暗影院中空着的座椅" loading="lazy" width="700" height="437"></div>
+          <span class="meta">悬疑 · 杜比全景声厅 · 21:20</span>
+          <h3>第七排座位</h3>
+          <p>一场关于记忆与谎言的密室式叙事，声音细节极其丰富，戴上星空影院的全景声耳机式音场更沉浸。</p>
+        </article>
+        <article class="card film" data-cat="科幻" data-text="光年回声 巨幕厅 科幻">
+          <div class="card-thumb"><img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=700&q=80" alt="科幻影片《光年回声》视觉图，星云与光束交织" loading="lazy" width="700" height="437"></div>
+          <span class="meta">科幻 · 星空巨幕厅 · 22:00</span>
+          <h3>光年回声</h3>
+          <p>用声音作为叙事的科幻小品，配乐层次分明，建议选择星空影院巨幕厅中区的正对位置。</p>
+        </article>
+        <article class="card film" data-cat="剧情" data-text="城市之光 私人影音空间 剧情">
+          <div class="card-thumb"><img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=700&q=80" alt="剧情影片《城市之光》画面，夜色中的城市街景" loading="lazy" width="700" height="437"></div>
+          <span class="meta">剧情 · 星轨私人影音空间 · 可预约</span>
+          <h3>城市之光</h3>
+          <p>六个普通人的夜晚交织成一座城市的温度，适合在星空影院私人影音空间包场，与朋友慢慢看完。</p>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到匹配的场次，试试换一个片名或类型关键词。</p>
+    </div>
+  </section>
+
+  <!-- 观影体验 -->
+  <section id="experience" class="alt-bg" aria-labelledby="expTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Experience</span>
+        <h2 id="expTitle">在星空影院，观影之外还有这些细节</h2>
+        <p>一场好电影由许多细小环节共同构成。星空影院把入场、候场、散场都当作体验的一部分，尽量减少让人出戏的瞬间。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <h3>入场之前的候场区</h3>
+          <p>星空影院在候场区设置了经典海报墙与自助饮品台，观众可以提前二十分钟到场，在暖光下翻看影片资料，而不是站在走廊里等开场。</p>
+        </article>
+        <article class="card">
+          <h3>座椅与视线设计</h3>
+          <p>阶梯落差按人体视线重新计算，前排观众的头不会挡住字幕；座椅杯架位置前移，避免与扶手争抢空间。</p>
+        </article>
+        <article class="card">
+          <h3>声音与光线管理</h3>
+          <p>每场映前统一校准音量与幕布亮度，映中减少不必要的照明，让星空影院的银幕成为空间里唯一的视觉焦点。</p>
+        </article>
+        <article class="card">
+          <h3>散场后的停留</h3>
+          <p>片尾字幕完整保留，观众不必急着离席。星空影院会在片尾滚动结束后再点亮场灯，给情绪一个收束的时间。</p>
+        </article>
+        <article class="card">
+          <h3>无障碍与亲子友好</h3>
+          <p>每间影厅预留轮椅席位与陪同座，亲子厅提供儿童增高坐垫，检票口设有婴儿车临时停放区。</p>
+        </article>
+        <article class="card">
+          <h3>点播与包场</h3>
+          <p>星轨私人影音空间支持自主点播经典片单，也可承接生日观影会、团队分享会等小型包场需求。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 会员权益 + 互动 -->
+  <section id="membership" aria-labelledby="memTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Membership</span>
+        <h2 id="memTitle">星空影院会员：把常看的那几场，变得更划算</h2>
+        <p>会员体系围绕购票、选座与专场活动展开，不设置复杂的积分门槛，权益在下单时直接抵扣，看得见也用得上。</p>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <h3>常看卡</h3>
+          <p>适合每月观影两到三次的观众，购票享固定折扣，并可在星空影院巨幕厅优先选座。</p>
+        </div>
+        <div class="card">
+          <h3>星轨会员</h3>
+          <p>面向重度影迷，包含全景声厅专属场次提醒、私人影音空间预约通道与片单推荐服务。</p>
+        </div>
+      </div>
+      <div class="actions-row" aria-label="互动操作">
+        <button class="pill-btn" id="likeBtn" aria-pressed="false">♥ 喜欢星空影院 <span id="likeCount">326</span></button>
+        <button class="pill-btn" id="saveBtn" aria-pressed="false">☆ 收藏本页</button>
+        <button class="pill-btn" id="copyBtn">🔗 复制页面链接</button>
+        <button class="pill-btn" id="shareBtn">↗ 分享给朋友</button>
+      </div>
+
+      <div style="margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;" class="grid">
+        <div class="comment-box">
+          <h3>观众怎么说</h3>
+          <ul class="comment-list" id="commentList">
+            <li><strong>陆同学：</strong>第一次来星空影院的巨幕厅，银幕亮度和声音都比想象中稳，片尾也没急着开灯，体验很好。</li>
+            <li><strong>阿岚：</strong>和家人在小星星亲子厅看的动画，孩子全程坐得住，座椅通道确实宽。</li>
+          </ul>
+          <form id="commentForm" style="margin-top:1rem;">
+            <label for="commentText" style="font-size:.88rem;color:var(--ink-soft);">写下你的观影感受</label>
+            <textarea id="commentText" placeholder="说说你在星空影院的观影体验……" required></textarea>
+            <button class="btn btn-primary" type="submit" style="border:0;">发表评论</button>
+          </form>
+        </div>
+        <div class="comment-box">
+          <h3 id="booking">快速选座入口</h3>
+          <p>选择离你最近的星空影院门店，进入选座页查看实时余票与场次。工作日下午场与午夜场通常更容易选到中间区域。</p>
+          <p style="font-size:.9rem;color:var(--ink-soft);">提示：巨幕厅推荐 7 至 9 排，全景声厅推荐 5 至 7 排，私人影音空间建议提前两天预约。</p>
+          <a class="btn btn-primary" href="#halls">查看影厅与推荐座位</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt-bg" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">关于星空影院的常见问题</h2>
+        <p>以下整理了几类观众最常问的情况，点击问题即可展开查看。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">星空影院需要提前多久到场？<span class="sign">+</span></button>
+          <div class="faq-a"><p>建议提前 15 至 20 分钟到场。巨幕厅和全景声厅在热门场次检票口会排小队，提前到场还能在候场区看看海报与影片介绍。开映后十分钟内仍可入场，但会错过开场画面。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">私人影音空间可以自己带片源吗？<span class="sign">+</span></button>
+          <div class="faq-a"><p>星轨私人影音空间以星空影院授权片单为主，可点播经典影片。若有特殊点播需求，可提前联系门店确认片源与版权情况，工作人员会给出可行方案。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">带小朋友观影有什么建议？<span class="sign">+</span></button>
+          <div class="faq-a"><p>优先选择小星星亲子厅的下午场，光线更柔和、音量经过单独控制。星空影院提供儿童增高坐垫与临时婴儿车停放区，家长可轻装观影。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">会员权益可以和其他优惠叠加吗？<span class="sign">+</span></button>
+          <div class="faq-a"><p>常看卡与星轨会员的购票折扣在结算时自动生效，通常不与限时特价场叠加。具体规则会在选座页明确标注，星空影院不做隐藏条款。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">能否承接团队包场？<span class="sign">+</span></button>
+          <div class="faq-a"><p>可以。星空影院支持标准影厅整场包场与私人影音空间包场，适合公司观影会、生日会与影迷沙龙。包场需提前预约，并确认影片与场次时段。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 id="ctaTitle">今晚，来星空影院看一场</h2>
+          <p>选好心仪的影厅和座位，把日常的一晚交给一块银幕。</p>
+        </div>
+        <a class="btn btn-primary" href="#schedule">查看今日片单</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h3>星空影院</h3>
+        <p style="font-size:.9rem;">以沉浸式影厅与私人影音空间为核心的城市观影品牌，持续打磨画面、声音与空间体验。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#about">品牌故事</a></li>
+          <li><a href="#halls">影厅矩阵</a></li>
+          <li><a href="#schedule">今日片单</a></li>
+          <li><a href="#membership">会员权益</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>观影服务</h3>
+        <ul>
+          <li><a href="#booking">在线选座</a></li>
+          <li><a href="#halls">私人影音空间</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#experience">无障碍服务</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul>
+          <li>客服热线：400-800-1234</li>
+          <li>合作邮箱：hello@stellar-cinema.cn</li>
+          <li>营业时间：每日 10:00 - 24:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 星空影院 · 城市沉浸式观影品牌　本页面内容为品牌展示用途</div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MovieTheater",
+  "name": "星空影院",
+  "description": "星空影院是提供巨幕厅、杜比全景声厅、私人影音空间与亲子厅的沉浸式观影品牌。",
+  "url": "https://www.stellar-cinema.cn/",
+  "telephone": "400-800-1234",
+  "openingHours": "Mo-Su 10:00-24:00",
+  "priceRange": "¥¥",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "CN",
+    "addressLocality": "城市中心"
+  },
+  "sameAs": ["https://www.stellar-cinema.cn/about"]
+}
+</script>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainNav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '✕' : '☰';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && nav.classList.contains('open')){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent = '☰';
+    }
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 片单筛选 + 搜索
+  var tabs = document.querySelectorAll('#tabs .tab');
+  var films = Array.prototype.slice.call(document.querySelectorAll('#filmGrid .film'));
+  var searchInput = document.getElementById('searchInput');
+  var emptyTip = document.getElementById('emptyTip');
+  var activeCat = '全部';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    films.forEach(function(card){
+      var catOk = (activeCat === '全部') || (card.getAttribute('data-cat') === activeCat);
+      var text = (card.getAttribute('data-text') + ' ' + card.textContent).toLowerCase();
+      var searchOk = !q || text.indexOf(q) !== -1;
+      var show = catOk && searchOk;
+      card.style.display = show ? '' : 'none';
+      if(show){ visible++; }
+    });
+    emptyTip.classList.toggle('show', visible === 0);
+  }
+
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.classList.remove('active'); });
+      tab.classList.add('active');
+      activeCat = tab.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  // 点赞
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    var n = parseInt(likeCount.textContent, 10);
+    likeCount.textContent = liked ? n + 1 : n - 1;
+    likeBtn.classList.toggle('liked', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    showToast(liked ? '已为星空影院点赞' : '已取消点赞');
+  });
+
+  // 收藏
+  var saveBtn = document.getElementById('saveBtn');
+  var saved = false;
+  saveBtn.addEventListener('click', function(){
+    saved = !saved;
+    saveBtn.classList.toggle('saved', saved);
+    saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    saveBtn.textContent = saved ? '★ 已收藏本页' : '☆ 收藏本页';
+    showToast(saved ? '已收藏，稍后可在浏览器书签中找到' : '已取消收藏');
+  });
+
+  // 复制链接
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){ showToast('页面链接已复制'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  // 分享
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({title:'星空影院', text:'星空影院，让每一场电影都值得抬头仰望', url:window.location.href})
+        .catch(function(){ showToast('已取消分享'); });
+    } else {
+      showToast('可复制页面链接后分享给朋友');
+    }
+  });
+
+  // 评论
+  var commentForm = document.getElementById('commentForm');
+  var commentText = document.getElementById('commentText');
+  var commentList = document.getElementById('commentList');
+  commentForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = commentText.value.trim();
+    if(!val){ return; }
+    var li = document.createElement('li');
+    var strong = document.createElement('strong');
+    strong.textContent = '我：';
+    li.appendChild(strong);
+    li.appendChild(document.createTextNode(val));
+    commentList.insertBefore(li, commentList.firstChild);
+    commentText.value = '';
+    showToast('评论已发布');
+  });
+
+  // FAQ 折叠
+  var faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      faqItems.forEach(function(it){
+        it.classList.remove('open');
+        it.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  // 初始过滤状态
+  applyFilter();
+})();
+</script>
+</body>
+                </html>
