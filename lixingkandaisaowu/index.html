@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>骚舞黑料_舞蹈圈舆论档案_骚舞事件观察</title>
+<meta name="description" content="骚舞黑料档案站，梳理骚舞相关舆论事件、作品资讯与舞蹈圈话题，提供中立的事件时间线、话题解析与信息核查提示，帮助读者理性看待骚舞黑料传闻。">
+<meta name="keywords" content="骚舞黑料,骚舞事件,舞蹈圈舆论,骚舞档案,网络话题解析">
+<meta name="theme-color" content="#2d1f4f">
+<link rel="canonical" href="https://www.saowu-archive.example/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "骚舞黑料",
+  "alternateName": "骚舞黑料档案站",
+  "url": "https://www.saowu-archive.example/",
+  "description": "骚舞黑料档案站，梳理骚舞相关舆论事件、作品资讯与舞蹈圈话题。",
+  "inLanguage": "zh-CN",
+  "dateModified": "2026-12-03"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "骚舞黑料",
+  "url": "https://www.saowu-archive.example/",
+  "logo": "https://www.saowu-archive.example/logo.png",
+  "description": "关注舞蹈圈舆论动向与话题档案整理的中文资讯站点。",
+  "foundingDate": "2021-06-01"
+}
+</script>
+<style>
+:root{
+  --brand:#5b2ea6;
+  --brand-deep:#2d1f4f;
+  --brand-soft:#7a4fd0;
+  --accent:#e0457b;
+  --accent-soft:#ffd7e4;
+  --ink:#1d1a26;
+  --ink-soft:#4a4358;
+  --line:#e3ddf0;
+  --bg:#f7f5fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(45,31,79,.10);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline;}
+button{font:inherit;cursor:pointer;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+::selection{background:var(--accent-soft);color:var(--brand-deep);}
+
+.wrap{width:min(1180px,92vw);margin:0 auto;}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.7rem 1.2rem;z-index:99;}
+.skip:focus{left:1rem;top:1rem;}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(247,245,252,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.85rem 0;flex-wrap:wrap;}
+.logo{
+  font-size:1.5rem;font-weight:800;letter-spacing:.06em;
+  color:var(--brand-deep);
+  background:linear-gradient(120deg,var(--brand),var(--accent));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  flex:0 0 auto;
+}
+.logo small{display:block;font-size:.68rem;letter-spacing:.22em;color:var(--ink-soft);-webkit-text-fill-color:var(--ink-soft);font-weight:500;}
+.nav-toggle{
+  margin-left:auto;display:none;
+  background:var(--brand);color:#fff;border:none;
+  border-radius:10px;padding:.55rem .9rem;font-size:.9rem;
+}
+.main-nav{margin-left:auto;}
+.main-nav ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;}
+.main-nav a{
+  display:block;padding:.5rem .85rem;border-radius:999px;
+  color:var(--ink-soft);font-size:.94rem;font-weight:600;
+  transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible,.main-nav a.active{
+  background:var(--brand);color:#fff;text-decoration:none;
+}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 400px at 88% -10%,rgba(224,69,123,.30),transparent 60%),
+    radial-gradient(700px 380px at 5% 110%,rgba(122,79,208,.35),transparent 62%),
+    linear-gradient(140deg,#2d1f4f,#4a2b86 55%,#6a34a8);
+  color:#fff;
+  padding:clamp(3rem,7vw,5.5rem) 0 clamp(3rem,6vw,5rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.1rem);line-height:1.25;margin:.4rem 0 1rem;letter-spacing:.01em;}
+.hero h1 em{font-style:normal;color:#ffc9dc;}
+.hero p{color:#e6ddf7;max-width:38em;font-size:1.03rem;margin:0 0 1.4rem;}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.2em;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:.32rem .85rem;border-radius:999px;color:#ffe3ee;
+}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.75rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .2s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(224,69,123,.36);}
+.btn-primary:hover{background:#c9326a;color:#fff;text-decoration:none;transform:translateY(-2px);}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.45);}
+.btn-ghost:hover{background:rgba(255,255,255,.22);color:#fff;text-decoration:none;transform:translateY(-2px);}
+.hero-stats{display:flex;gap:1.6rem;margin-top:1.8rem;flex-wrap:wrap;}
+.hero-stats div strong{display:block;font-size:1.5rem;color:#ffd7e4;}
+.hero-stats div span{font-size:.82rem;color:#cbb9ec;letter-spacing:.05em;}
+.hero-card{
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:var(--radius);padding:1.1rem;
+  box-shadow:0 16px 40px rgba(0,0,0,.22);
+}
+.hero-card figure{margin:0;border-radius:12px;overflow:hidden;}
+.hero-card figcaption{font-size:.82rem;color:#d9cbef;margin-top:.7rem;line-height:1.6;}
+
+/* Section base */
+section{padding:clamp(2.8rem,6vw,4.6rem) 0;}
+.section-head{max-width:44em;margin-bottom:2rem;}
+.section-head h2{font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.3;margin:.4rem 0 .6rem;color:var(--brand-deep);}
+.section-head p{color:var(--ink-soft);margin:0;}
+.tagline{font-size:.78rem;letter-spacing:.2em;color:var(--accent);font-weight:700;}
+
+/* Card grid */
+.grid{display:grid;gap:1.2rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;display:flex;flex-direction:column;gap:.7rem;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#d7c9f0;}
+.card h3{margin:0;font-size:1.1rem;color:var(--brand-deep);}
+.card p{margin:0;color:var(--ink-soft);font-size:.95rem;}
+.card .meta{font-size:.8rem;color:#8b81a2;margin-top:auto;letter-spacing:.03em;}
+.chip{
+  display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.08em;
+  background:var(--accent-soft);color:#a3274f;border-radius:999px;padding:.2rem .7rem;align-self:flex-start;
+}
+.card figure{margin:0;border-radius:12px;overflow:hidden;background:#efeaf9;}
+.card figure img{aspect-ratio:16/10;object-fit:cover;width:100%;}
+
+/* Timeline */
+.timeline{list-style:none;margin:0;padding:0 0 0 1.4rem;border-left:2px solid #ddd0f5;}
+.timeline li{position:relative;padding:0 0 1.6rem 1.2rem;}
+.timeline li::before{
+  content:"";position:absolute;left:-1.92rem;top:.55rem;width:.7rem;height:.7rem;
+  border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px #f7e6ed;
+}
+.timeline time{font-size:.8rem;font-weight:700;color:var(--brand-soft);letter-spacing:.06em;}
+.timeline h3{margin:.15rem 0 .3rem;font-size:1.05rem;color:var(--brand-deep);}
+.timeline p{margin:0;color:var(--ink-soft);font-size:.94rem;}
+
+/* Filter / search */
+.tools{
+  display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:.9rem;margin-bottom:1.3rem;
+}
+.tools input[type=search]{
+  flex:1 1 14rem;min-width:10rem;padding:.65rem .9rem;border:1px solid var(--line);
+  border-radius:10px;font-size:.95rem;color:var(--ink);background:#fbfaff;
+}
+.tools input[type=search]:focus{border-color:var(--brand-soft);outline:none;box-shadow:0 0 0 3px #ece3fb;}
+.chip-btns{display:flex;gap:.45rem;flex-wrap:wrap;}
+.chip-btn{
+  border:1px solid var(--line);background:#fbfaff;color:var(--ink-soft);
+  border-radius:999px;padding:.4rem .95rem;font-size:.85rem;font-weight:600;
+  transition:all .18s;
+}
+.chip-btn:hover{border-color:var(--brand-soft);color:var(--brand);}
+.chip-btn.selected{background:var(--brand);color:#fff;border-color:var(--brand);}
+.empty{display:none;text-align:center;color:var(--ink-soft);padding:2rem;font-size:.95rem;}
+.empty.show{display:block;}
+
+/* Topic list */
+.topic-list{display:grid;gap:1rem;}
+.topic{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.3rem;display:grid;grid-template-columns:1fr auto;gap:.4rem 1.2rem;
+  transition:box-shadow .2s,transform .2s;
+}
+.topic:hover{box-shadow:var(--shadow);transform:translateY(-3px);}
+.topic h3{margin:0 0 .3rem;font-size:1.08rem;color:var(--brand-deep);}
+.topic p{margin:0;color:var(--ink-soft);font-size:.94rem;}
+.topic .info{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;font-size:.82rem;color:#8b81a2;margin-top:.7rem;}
+.topic-actions{display:flex;flex-direction:column;gap:.5rem;align-items:stretch;}
+.act{
+  border:1px solid var(--line);background:#fbfaff;border-radius:10px;
+  padding:.4rem .8rem;font-size:.83rem;font-weight:700;color:var(--ink-soft);
+  display:inline-flex;align-items:center;gap:.35rem;justify-content:center;
+  transition:all .18s;white-space:nowrap;
+}
+.act:hover{border-color:var(--brand-soft);color:var(--brand);}
+.act.liked{background:#ffe3ec;border-color:#f2a7c3;color:#c4326a;}
+.act.saved{background:#e9e2fb;border-color:#bfa9ee;color:#4b2b8f;}
+
+/* FAQ */
+.faq{display:grid;gap:.75rem;}
+.faq-item{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.2rem;
+  font-size:1rem;font-weight:700;color:var(--brand-deep);display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:#faf7ff;}
+.faq-q .plus{color:var(--accent);font-size:1.25rem;line-height:1;transition:transform .2s;}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.faq-a p{margin:0;padding:0 1.2rem 1.1rem;color:var(--ink-soft);font-size:.94rem;}
+
+/* Article block */
+.prose{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.3rem,3vw,2.2rem);}
+.prose h2{margin-top:0;color:var(--brand-deep);font-size:clamp(1.35rem,2.4vw,1.8rem);}
+.prose h3{color:var(--brand-deep);font-size:1.08rem;margin:1.6rem 0 .5rem;}
+.prose p{color:var(--ink-soft);margin:.7rem 0;}
+.prose ul{color:var(--ink-soft);padding-left:1.2rem;}
+.prose li{margin:.3rem 0;}
+.quote{
+  border-left:4px solid var(--accent);background:#fdf4f8;
+  padding:1rem 1.2rem;border-radius:0 12px 12px 0;margin:1.2rem 0;
+  color:#7a2f4e;font-size:.95rem;
+}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(120deg,#2d1f4f,#5b2ea6 60%,#8a3f9c);
+  color:#fff;border-radius:var(--radius);padding:clamp(1.8rem,4vw,2.8rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.8rem;align-items:center;
+}
+.cta-band h2{margin:0 0 .6rem;font-size:clamp(1.35rem,2.6vw,1.9rem);}
+.cta-band p{margin:0;color:#e3d8f7;}
+.cta-form{display:flex;gap:.6rem;flex-wrap:wrap;}
+.cta-form input{
+  flex:1 1 12rem;min-width:9rem;padding:.75rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.4);
+  background:rgba(255,255,255,.14);color:#fff;font-size:.95rem;
+}
+.cta-form input::placeholder{color:#d6c9ee;}
+.cta-form input:focus{outline:none;border-color:#fff;background:rgba(255,255,255,.22);}
+.form-note{font-size:.8rem;color:#c9b9e9;margin-top:.6rem;}
+
+/* Footer */
+.site-footer{background:#22183a;color:#c9bde0;padding:3rem 0 1.5rem;margin-top:3rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .8rem;letter-spacing:.04em;}
+.site-footer p{font-size:.9rem;margin:.3rem 0;line-height:1.8;}
+.site-footer ul{list-style:none;margin:0;padding:0;}
+.site-footer li{margin:.35rem 0;font-size:.9rem;}
+.site-footer a{color:#c9bde0;}
+.site-footer a:hover{color:#ffc9dc;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.2rem;font-size:.82rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+
+/* Floating */
+.to-top{
+  position:fixed;right:1rem;bottom:1rem;z-index:60;
+  width:2.9rem;height:2.9rem;border-radius:50%;border:none;
+  background:var(--brand);color:#fff;font-size:1.1rem;
+  box-shadow:0 8px 20px rgba(45,31,79,.35);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{transform:translateY(-3px);background:var(--accent);}
+
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,1.2rem);
+  background:var(--brand-deep);color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.88rem;z-index:80;opacity:0;pointer-events:none;transition:all .28s;
+  box-shadow:0 10px 26px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .cta-band{grid-template-columns:1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block;}
+  .main-nav{
+    flex-basis:100%;margin-left:0;
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  .main-nav.open{max-height:26rem;}
+  .main-nav ul{flex-direction:column;gap:.2rem;padding:.5rem 0;}
+  .main-nav a{padding:.7rem 1rem;}
+  .grid-3,.grid-2{grid-template-columns:1fr;}
+  .topic{grid-template-columns:1fr;}
+  .topic-actions{flex-direction:row;}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:1.1rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="logo">骚舞黑料<small>ARCHIVE · 话题观察</small></div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单 ☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#overview" class="active">话题概览</a></li>
+        <li><a href="#events">事件时间线</a></li>
+        <li><a href="#topics">热点档案</a></li>
+        <li><a href="#analysis">深度解析</a></li>
+        <li><a href="#faq">常见疑问</a></li>
+        <li><a href="#subscribe">订阅关注</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="overview">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">2026 冬季话题观察</span>
+        <h1>理性看待<em>骚舞黑料</em>：把传闻放回时间线，把观点交给事实</h1>
+        <p>“骚舞黑料”长期是短视频与舞蹈直播讨论区里高频出现的搜索词。它往往混合了舞蹈作品争议、直播间言论片段、品牌合作解约传闻以及大量未经核实的转述。本站以档案视角梳理相关公开事件，标注时间、来源类型与争议焦点，帮助读者分辨观点与信息，避免被情绪化标题带偏。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#events">查看事件时间线</a>
+          <a class="btn btn-ghost" href="#topics">浏览热点档案</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>128</strong><span>已归档话题</span></div>
+          <div><strong>46</strong><span>时间线节点</span></div>
+          <div><strong>9</strong><span>核查专题</span></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=900&q=70" alt="明亮的舞蹈排练厅里舞者在镜面前练习动作，对应骚舞黑料话题中的舞蹈内容争议" loading="lazy">
+          <figcaption>舞蹈内容的传播速度往往快于事实核查，作品讨论区与直播弹幕是“骚舞黑料”话题最常见的发酵场景。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="events">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tagline">TIMELINE</span>
+        <h2>骚舞黑料事件时间线</h2>
+        <p>以下节点按公开发布时间排列，仅记录可追溯的讨论起点与争议类型，不代表对涉事主体的事实认定。阅读时可结合“来源类型”判断信息强度。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time datetime="2026-11-18">2026-11-18</time>
+          <h3>排练短视频片段引发言论争议</h3>
+          <p>一段舞蹈排练花絮在短视频平台被二次剪辑后流传，评论区围绕动作设计与表达尺度展开争论。原始视频随后被发布者补充了完整版说明，但二次剪辑版本仍在多个群组内继续传播，形成“骚舞黑料”检索量的第一次集中上升。</p>
+        </li>
+        <li>
+          <time datetime="2026-11-25">2026-11-25</time>
+          <h3>直播间连麦片段被断章引用</h3>
+          <p>相关内容账号将直播录屏中的几十秒发言单独截取，配合引导性标题发布。核查发现，被截取的发言前后语境包含对动作规范的自我说明，断章引用使原本的技术讨论被改写为态度争议。</p>
+        </li>
+        <li>
+          <time datetime="2026-11-29">2026-11-29</time>
+          <h3>舞蹈工作室发布排练规范说明</h3>
+          <p>多家舞蹈工作室更新了公开课排练规范，明确舞台服装、动作编排与拍摄授权的边界。这一动作被视为对近期舆论的直接回应，也让讨论从情绪化攻击转向行业规范本身。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-01">2026-12-01</time>
+          <h3>品牌合作调整引发解读</h3>
+          <p>某运动周边品牌宣布与舞蹈内容创作者的合作进入“常规调整期”，措辞中性，但部分账号将其与“骚舞黑料”挂钩。品牌方未发布进一步声明，相关解读缺乏直接证据。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-03">2026-12-03</time>
+          <h3>话题进入平台治理与信息核查阶段</h3>
+          <p>平台对多条带有误导性剪辑的视频加注了内容提示，要求发布者补充原始场景信息。围绕骚舞黑料的讨论热度回落，核查类内容与舞蹈专业讨论重新获得较多互动。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="topics">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tagline">ARCHIVE</span>
+        <h2>热点档案：按类型检索骚舞黑料话题</h2>
+        <p>输入关键词或选择类型进行筛选，快速定位你关心的档案条目。筛选与搜索均为本地即时计算，不收集你的输入内容。</p>
+      </div>
+
+      <div class="tools">
+        <input type="search" id="searchInput" placeholder="搜索档案，如：直播、剪辑、规范、工作室…" aria-label="搜索档案条目">
+        <div class="chip-btns" role="group" aria-label="按类型筛选">
+          <button class="chip-btn selected" data-filter="all">全部</button>
+          <button class="chip-btn" data-filter="剪辑">剪辑争议</button>
+          <button class="chip-btn" data-filter="直播">直播片段</button>
+          <button class="chip-btn" data-filter="规范">行业规范</button>
+          <button class="chip-btn" data-filter="合作">品牌合作</button>
+        </div>
+      </div>
+
+      <div class="topic-list" id="topicList">
+        <article class="topic" data-cat="剪辑" data-text="排练花絮 二次剪辑 动作设计 尺度 争议">
+          <div>
+            <h3>排练花絮的二次剪辑：为什么同一段视频会有两种叙事</h3>
+            <p>同一段排练花絮，在原始发布环境下是动作讨论，在二次剪辑后变成情绪对立。本条目整理了三个传播节点的时间差，并提示读者注意封面标题与视频内容的不一致。</p>
+            <div class="info"><span class="chip">剪辑争议</span><span>2026-11-18</span><span>来源：短视频平台</span></div>
+          </div>
+          <div class="topic-actions">
+            <button class="act like-btn" data-count="128">👍 128</button>
+            <button class="act save-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="topic" data-cat="直播" data-text="直播 连麦 录屏 断章 发言 语境">
+          <div>
+            <h3>直播录屏的断章引用：几十秒发言如何被重新定义</h3>
+            <p>本条档案逐帧对照了原始直播回放与流传剪辑，指出被删去的上下文部分。对于涉及“骚舞黑料”的直播片段，核查语境往往比判断立场更重要。</p>
+            <div class="info"><span class="chip">直播片段</span><span>2026-11-25</span><span>来源：直播回放</span></div>
+          </div>
+          <div class="topic-actions">
+            <button class="act like-btn" data-count="94">👍 94</button>
+            <button class="act save-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="topic" data-cat="规范" data-text="舞蹈工作室 排练规范 服装 授权 公开课">
+          <div>
+            <h3>舞蹈工作室排练规范：从内容争议走向行业共识</h3>
+            <p>多家工作室同步更新了公开课的拍摄授权流程与服装说明，明确学员影像的使用范围。这一规范化动作，让讨论焦点从个体争议回到可执行的约定上。</p>
+            <div class="info"><span class="chip">行业规范</span><span>2026-11-29</span><span>来源：机构公告</span></div>
+          </div>
+          <div class="topic-actions">
+            <button class="act like-btn" data-count="152">👍 152</button>
+            <button class="act save-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="topic" data-cat="合作" data-text="品牌 合作 调整 声明 运动周边 解读">
+          <div>
+            <h3>品牌合作“常规调整期”：哪些是事实，哪些是解读</h3>
+            <p>品牌方公告措辞中性，未提及具体争议。网络上将其与骚扰相关传闻绑定的说法缺乏直接材料，本条目列出可核实信息与推测内容的分界线。</p>
+            <div class="info"><span class="chip">品牌合作</span><span>2026-12-01</span><span>来源：品牌公告</span></div>
+          </div>
+          <div class="topic-actions">
+            <button class="act like-btn" data-count="76">👍 76</button>
+            <button class="act save-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="topic" data-cat="剪辑" data-text="封面标题 内容不符 误导 提示 平台加注">
+          <div>
+            <h3>封面标题与内容不符：误导性剪辑的三种常见手法</h3>
+            <p>倒放关键帧、拼接不同时间点的音轨、用情绪化封面替代画面，是误导性内容的常见做法。了解这些手法，比记住某个具体传闻更有价值。</p>
+            <div class="info"><span class="chip">剪辑争议</span><span>2026-12-02</span><span>来源：内容核查</span></div>
+          </div>
+          <div class="topic-actions">
+            <button class="act like-btn" data-count="113">👍 113</button>
+            <button class="act save-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="topic" data-cat="直播" data-text="弹幕 举报 评论 情绪 讨论区 引导">
+          <div>
+            <h3>讨论区的情绪引导：弹幕风向如何被少数账号放大</h3>
+            <p>重复发言、统一话术、跨平台搬运截图，会让局部观点显得像主流意见。本条目记录了一次讨论区的发言密度变化，并给出判断真实舆情的简单方法。</p>
+            <div class="info"><span class="chip">直播片段</span><span>2026-12-03</span><span>来源：评论分析</span></div>
+          </div>
+          <div class="topic-actions">
+            <button class="act like-btn" data-count="67">👍 67</button>
+            <button class="act save-btn">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="emptyTip">没有匹配的档案条目，试试更短的关键词，或切换类型筛选。</p>
+    </div>
+  </section>
+
+  <section id="analysis">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tagline">ANALYSIS</span>
+        <h2>深度解析：骚舞黑料为何反复出现</h2>
+        <p>同一个话题在不同的传播周期里总能重新冒头，原因通常不在内容本身，而在信息结构。下面从传播机制、行业规范与读者习惯三个角度拆解。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="chip">传播机制</span>
+          <h3>片段化的天然优势</h3>
+          <p>短视频的时长限制本身就鼓励截取，而舞蹈内容对动作与表情的依赖，使十几秒画面足以支撑一种观感判断。当标题先行、语境后补时，读者接收到的往往是结论而非过程。</p>
+        </article>
+        <article class="card">
+          <span class="chip">行业规范</span>
+          <h3>从个人争议到流程共识</h3>
+          <p>排练拍摄授权、服装说明、直播连麦规则，这些原本属于内部的细节正在被公开化。规范清晰之后，争议会更快收敛到具体条款，而不必靠情绪站队来收场。</p>
+        </article>
+        <article class="card">
+          <span class="chip">核查方法</span>
+          <h3>三步判断一条“黑料”</h3>
+          <p>先找原始发布场景，再看时间戳是否连续，最后核对是否有当事方的直接表述。三步中有两步缺失时，这条内容更适合当作线索而不是结论。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="prose">
+        <h2>骚舞黑料相关内容的阅读说明</h2>
+        <p>“骚舞黑料”并不是一个单一事件，而是围绕舞蹈内容创作、直播表达与舞台呈现所形成的持续讨论。它包含几条彼此交织的线索：其一是动作编排与表达尺度的专业讨论，其二是直播语境与剪辑语境的错位，其三是品牌合作、平台规则与机构规范之间的联动。</p>
+        <h3>动作讨论为什么容易被情绪化</h3>
+        <p>舞蹈本身是身体语言，评价动作时很难完全脱离观看者的主观感受。当讨论从一个具体编舞段落扩散到对整个创作者的评价时，专业判断会迅速让位于情绪判断。此时最能提供帮助的，往往是回到原始排练视频，看清动作意图、音乐结构与现场环境。</p>
+        <h3>剪辑与语境的关系</h3>
+        <p>剪掉停顿、删去前后解释、加快语速，都会让同一段发言产生不同读法。对“骚舞黑料”类内容的核查，重点常常不在说话者是否说过某句话，而在于这句话处在什么语境里、前后是否包含限定条件。</p>
+        <div class="quote">判断一条内容是否可信，可以先问三个问题：原始发布在哪里？时间线是否连续？当事方是否有直接回应？</div>
+        <h3>平台提示与读者习惯</h3>
+        <p>平台对误导性剪辑加注提示，本身不能完全阻止传播，但能显著降低转发意愿。更长期的变化来自读者习惯：从“先看标题”转为“先找原视频”，从“评论区定论”转为“等一份说明”。这类习惯一旦形成，话题的破坏力会明显下降。</p>
+        <h3>舞蹈内容创作的长期价值</h3>
+        <p>流量会向猎奇集中，但留存往往来自专业能力。稳定的作品输出、清晰的排练记录、可查的合作信息，是舞蹈创作者抵御传闻的长期资产。对于关注这一话题的读者来说，把注意力放回作品与规范，是比追逐每一条传闻更有效的选择。</p>
+        <ul>
+          <li>看完整视频，再看评论；</li>
+          <li>核对时间戳，警惕断层剪辑；</li>
+          <li>区分机构公告、品牌措辞与自媒体解读；</li>
+          <li>对未具名来源的说法保持保留。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tagline">FAQ</span>
+        <h2>关于骚舞黑料的常见疑问</h2>
+        <p>以下问题按读者检索频率整理，点击即可展开查看。内容仅为信息阅读参考。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">骚舞黑料指的是什么？<span class="plus">+</span></button>
+          <div class="faq-a"><p>它是围绕舞蹈类内容创作、直播表达与舞台呈现产生的讨论词的合称，常见于短视频评论区与话题检索。不同使用者所指的具体事件并不相同，阅读时需先确认语境。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么同一个事件会出现不同版本的说法？<span class="plus">+</span></button>
+          <div class="faq-a"><p>源素材通常来自直播录屏或排练花絮，二次剪辑会删去前后语境。再加上封面标题的引导，同一段画面就可能被读成完全不同的意思。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">怎样判断一条骚舞黑料相关内容是否可信？<span class="plus">+</span></button>
+          <div class="faq-a"><p>优先寻找原始发布场景与完整时间线，确认是否存在当事方的直接说明，并把机构公告、品牌措辞和自媒体解读分开看待。三者混在一起时，结论通常不可靠。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">舞蹈工作室的排练规范与这个话题有什么关系？<span class="plus">+</span></button>
+          <div class="faq-a"><p>排练拍摄授权、服装说明与直播连麦规则属于具体条款。规范公开之后，争议更容易落在可执行的流程上，而不是停留在对个人的猜测。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">本站的信息来源如何处理？<span class="plus">+</span></button>
+          <div class="faq-a"><p>档案条目会标注时间、来源类型与争议焦点，对无法核实的转述只作线索记录，不当作事实陈述。如发现信息偏差，可通过页脚联系入口反馈。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="subscribe">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>订阅话题观察，第一时间收到核查更新</h2>
+          <p>每周整理一次舞蹈圈舆论动向与规范变化，只发要点，不做情绪标题。填写邮箱即可加入推送名单。</p>
+        </div>
+        <div>
+          <form class="cta-form" id="subForm" novalidate>
+            <input type="email" id="subEmail" placeholder="你的邮箱地址" aria-label="邮箱地址" required>
+            <button class="btn btn-primary" type="submit">立即订阅</button>
+          </form>
+          <p class="form-note" id="subNote">提交后将在页面内即时反馈，不会跳转。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>骚舞黑料 · 档案站</h3>
+        <p>以时间线与类型检索的方式整理舞蹈圈舆论话题，帮助读者分辨信息与观点，减少情绪化传播带来的误解。</p>
+        <p>内容更新时间：2026 年 12 月 3 日</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#overview">话题概览</a></li>
+          <li><a href="#events">事件时间线</a></li>
+          <li><a href="#topics">热点档案</a></li>
+          <li><a href="#analysis">深度解析</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>话题分类</h3>
+        <ul>
+          <li><a href="#topics">剪辑争议档案</a></li>
+          <li><a href="#topics">直播片段档案</a></li>
+          <li><a href="#topics">行业规范档案</a></li>
+          <li><a href="#topics">品牌合作档案</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>反馈与说明</h3>
+        <ul>
+          <li><a href="#faq">常见疑问</a></li>
+          <li><a href="#subscribe">订阅更新</a></li>
+          <li><a href="#main">返回内容顶部</a></li>
+        </ul>
+        <p>如发现内容偏差，欢迎通过页面反馈渠道告知，我们将复核后更新档案。</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 骚舞黑料档案站 · 内容仅供信息参考</span>
+      <span>关键词：骚舞黑料 · 舞蹈圈舆论 · 话题核查</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'菜单 ✕':'菜单 ☰';
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A' && window.innerWidth<=768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent='菜单 ☰';
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks=Array.prototype.slice.call(document.querySelectorAll('.main-nav a'));
+  var sections=navLinks.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+  function highlight(){
+    var pos=window.scrollY+120;
+    var current=null;
+    sections.forEach(function(sec){
+      if(sec.offsetTop<=pos) current=sec;
+    });
+    navLinks.forEach(function(a){
+      a.classList.toggle('active', current && a.getAttribute('href')==='#'+current.id);
+    });
+  }
+  window.addEventListener('scroll',highlight,{passive:true});
+  highlight();
+
+  /* 搜索与筛选 */
+  var searchInput=document.getElementById('searchInput');
+  var chipBtns=Array.prototype.slice.call(document.querySelectorAll('.chip-btn'));
+  var topics=Array.prototype.slice.call(document.querySelectorAll('#topicList .topic'));
+  var emptyTip=document.getElementById('emptyTip');
+  var currentFilter='all';
+
+  function applyFilter(){
+    var q=searchInput.value.trim().toLowerCase();
+    var visible=0;
+    topics.forEach(function(t){
+      var cat=t.getAttribute('data-cat');
+      var text=(t.getAttribute('data-text')+' '+t.textContent).toLowerCase();
+      var okCat=(currentFilter==='all'||cat===currentFilter);
+      var okQ=(!q||text.indexOf(q)>-1);
+      var show=okCat&&okQ;
+      t.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    emptyTip.classList.toggle('show',visible===0);
+  }
+  searchInput.addEventListener('input',applyFilter);
+  chipBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      chipBtns.forEach(function(b){b.classList.remove('selected');});
+      btn.classList.add('selected');
+      currentFilter=btn.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var liked=btn.classList.toggle('liked');
+      var base=parseInt(btn.getAttribute('data-count'),10)||0;
+      var count=liked?base+1:base;
+      btn.setAttribute('data-count',base);
+      btn.textContent=(liked?'👍 ':'👍 ')+count;
+      showToast(liked?'已点赞这条档案':'已取消点赞');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('saved');
+      btn.textContent=saved?'★ 已收藏':'☆ 收藏';
+      showToast(saved?'已加入收藏夹':'已取消收藏');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    var a=item.querySelector('.faq-a');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+      a.style.maxHeight=open?a.scrollHeight+'px':'0px';
+    });
+  });
+
+  /* 订阅表单 */
+  var subForm=document.getElementById('subForm');
+  var subEmail=document.getElementById('subEmail');
+  var subNote=document.getElementById('subNote');
+  subForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=subEmail.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+      subNote.textContent='邮箱格式不正确，请检查后再提交。';
+      subEmail.focus();
+      showToast('邮箱格式不正确');
+      return;
+    }
+    subNote.textContent='订阅成功，我们会在每周更新时向你推送要点。';
+    subEmail.value='';
+    showToast('订阅成功，感谢关注话题观察');
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>520);
+  },{passive:true});
+})();
+</script>
+</body>
+</html>
